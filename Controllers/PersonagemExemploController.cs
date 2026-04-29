@@ -14,6 +14,8 @@ namespace RpgApi.Controllers
     public class PersonagemExemploController : ControllerBase
     {
         private static List< Personagem> personagens=new List<Personagem>()
+
+        
         {
             //Personagens aqui
             new Personagem() { Id = 1, Nome = "Frodo",      PontosVida=100, Forca=17, Defesa=23, Inteligencia=33, Classe=ClasseEnum.Cavaleiro},
@@ -96,5 +98,12 @@ namespace RpgApi.Controllers
 
              return Ok (busca);
         }
+
+        public ClasseEnum Classe { get; set; }
+        public byte []? FotoPersonagem { get; set; }
+
+        public int? UsuarioId { get; set; }
+
+        public Usuario? Usuario { get; set; }
     }
 }

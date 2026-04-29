@@ -13,6 +13,12 @@ namespace RpgApi.Controllers
     [Route("[controller]")]
     public class PersonagensExercicioController : ControllerBase
     {
+         public ClasseEnum Classe { get; set; }
+        public byte []? FotoPersonagem { get; set; }
+
+        public int? UsuarioId { get; set; }
+
+        public Usuario? Usuario { get; set; }
         private static List<Personagem> personagens = new List<Personagem>()
         {
             //Personagens aqui

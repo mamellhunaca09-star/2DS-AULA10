@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using RpgApi.Models;
 using RpgApi.Models.Enuns;
 using Microsoft.EntityFrameworkCore.Diagnostics;
+using RpgApi.Controllers;
 
 namespace RpgApi.Data
 {
@@ -20,31 +21,64 @@ namespace RpgApi.Data
             
         }
      public DbSet<Personagem> TB_PERSONAGENS { get; set; }
+     public DbSet <Arma> TB_ARMA { get; set; }
+
+     public DbSet <Usuario> TB_USUARIO { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
 
             modelBuilder.Entity<Personagem>().ToTable("TB_PERSONAGENS");
+            modelBuilder.Entity<Arma>().ToTable("TB_ARMA");
+            modelBuilder.Entity<Usuario>().ToTable("TB_USUARIO");
 
 
+            //RELACIONAMENTO ONE TO MANY (UM PARA MUITOS)
+            modelBuilder.Entity<Usuario>()
 
-            Microsoft.EntityFrameworkCore.Metadata.Builders.DataBuilder<Personagem> dataBuilder = modelBuilder.Entity<Personagem>().HasData 
+            .HasMany(e => e.Personagens)
+            .WithOne(e => e.Usuario)
+            .HasForeignKey(e => e.UsuarioId)
+
+      
+           // modelBuilder.Entity<Arma>().HasData
+          Microsoft.EntityFrameworkCore.Metadata.Builders.DataBuilder<PersonagensController> dataBuilder = modelBuilder.Entity<PersonagensController>().HasData 
           ( 
 
-            new Personagem() { Id = 1, Nome = "Frodo",      PontosVida=100, Forca=17, Defesa=23, Inteligencia=33, Classe=ClasseEnum.Cavaleiro},
-            new Personagem() { Id = 2, Nome = "Sam",        PontosVida=100, Forca=15, Defesa=25, Inteligencia=30, Classe=ClasseEnum.Cavaleiro},
-            new Personagem() { Id = 3, Nome = "Galadriel",  PontosVida=100, Forca=18, Defesa=21, Inteligencia=35, Classe=ClasseEnum.Clerigo },
-            new Personagem() { Id = 4, Nome = "Gandalf",    PontosVida=100, Forca=18, Defesa=18, Inteligencia=37, Classe=ClasseEnum.Mago },
-            new Personagem() { Id = 5, Nome = "Hobbit",     PontosVida=100, Forca=20, Defesa=17, Inteligencia=31, Classe=ClasseEnum.Cavaleiro },
-            new Personagem() { Id = 6, Nome = "Celeborn",   PontosVida=100, Forca=21, Defesa=13, Inteligencia=34, Classe=ClasseEnum.Clerigo },
-            new Personagem() { Id = 7, Nome = "Radagast",   PontosVida=100, Forca=25, Defesa=11, Inteligencia=35, Classe=ClasseEnum.Mago }
+            new Personagem() { Id = 1, Nome = "Frodo",      PontosVida=100, Forca=17, Defesa=23, Inteligencia=33, Classe=ClasseEnum.Cavaleiro, UsuarioId =1},
+            new Personagem() { Id = 2, Nome = "Sam",        PontosVida=100, Forca=15, Defesa=25, Inteligencia=30, Classe=ClasseEnum.Cavaleiro, UsuarioId =1},
+            new Personagem() { Id = 3, Nome = "Galadriel",  PontosVida=100, Forca=18, Defesa=21, Inteligencia=35, Classe=ClasseEnum.Clerigo, UsuarioId =1 },
+            new Personagem() { Id = 4, Nome = "Gandalf",    PontosVida=100, Forca=18, Defesa=18, Inteligencia=37, Classe=ClasseEnum.Mago, UsuarioId =1 },
+            new Personagem() { Id = 5, Nome = "Hobbit",     PontosVida=100, Forca=20, Defesa=17, Inteligencia=31, Classe=ClasseEnum.Cavaleiro, UsuarioId =1 },
+            new Personagem() { Id = 6, Nome = "Celeborn",   PontosVida=100, Forca=21, Defesa=13, Inteligencia=34, Classe=ClasseEnum.Clerigo, UsuarioId =1 },
+            new Personagem() { Id = 7, Nome = "Radagast",   PontosVida=100, Forca=25, Defesa=11, Inteligencia=35, Classe=ClasseEnum.Mago, UsuarioId =1 }
            
           );
+
+              modelBuilder.Entity<Arma>().HasData
+           (
+             new Arma() { Id = 1, Nome = "Arco e Flecha", Dano = 35},
+             new Arma() { Id = 2, Nome = "Espada", Dano = 33},
+             new Arma() { Id = 3, Nome = "Machado", Dano = 31},
+             new Arma() { Id = 4, Nome = "Punho", Dano = 30},
+             new Arma() { Id = 5, Nome = "Chicote", Dano = 34},
+             new Arma() { Id = 6, Nome = "Foice", Dano = 33},
+             new Arma() { Id = 7, Nome = "Cajado", Dano = 32}
+           );
+
        }
+
+        public ClasseEnum Classe { get; set; }
+        public byte []? FotoPersonagem { get; set; }
+
+        public int? UsuarioId { get; set; }
+
+        public Usuario? Usuario { get; set; }
           protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
             {
                 configurationBuilder.Properties<string>().HaveColumnType("varchar").HaveMaxLength(200);
             }
         
+
      }
 }
